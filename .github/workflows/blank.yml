@@ -1,5 +1,5 @@
 affiliate_categories = {
-    "Books": [
+    "Books": 
         "https://www.amazon.com/dp/B09XXXXXX",
         "https://www.amazon.com/dp/B08XXXXXX"
     ],
