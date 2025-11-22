@@ -1,0 +1,88 @@
+affiliate_categories = {
+    "Books": [
+        "https://www.amazon.com/dp/B09XXXXXX",
+        "https://www.amazon.com/dp/B08XXXXXX"
+    ],
+    "Productivity Tools": [
+        "https://www.amazon.com/dp/B07XXXXXX",
+        "https://www.amazon.com/dp/B06XXXXXX"
+    ],
+    "Gadgets": [
+        "https://www.amazon.com/dp/B0XXXXXXX",
+        "https://www.amazon.com/dp/B0YYYYYYY"
+    ]
+}
+
+from kivy.app import App
+from kivy.uix.label import Label
+from kivy.uix.button import Button
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.scrollview import ScrollView
+from kivy.uix.webview import WebView
+import random
+import webbrowser
+
+# --- Quotes ---
+quotes = [
+    "Success is earned, not given.",
+    "Work smart, not just hard.",
+    "Consistency beats talent every time.",
+    "Focus on what matters most.",
+    "Take action today, not tomorrow.",
+    # Add remaining 50+ tips
+]
+
+# --- Affiliate Categories ---
+affiliate_categories = {
+    "Books": [
+        "https://www.amazon.com/dp/B09XXXXXX",
+        "https://www.amazon.com/dp/B08XXXXXX"
+    ],
+    "Productivity Tools": [
+        "https://www.amazon.com/dp/B07XXXXXX",
+        "https://www.amazon.com/dp/B06XXXXXX"
+    ],
+    "Gadgets": [
+        "https://www.amazon.com/dp/B0XXXXXXX",
+        "https://www.amazon.com/dp/B0YYYYYYY"
+    ]
+}
+
+class DailyTipApp(App):
+    def build(self):
+        layout = BoxLayout(orientation='vertical', padding=20, spacing=10)
+        
+        # Scrollable Label
+        self.quote_label = Label(text=random.choice(quotes), font_size=22, size_hint_y=None)
+        self.quote_label.bind(texture_size=self.quote_label.setter('size'))
+        scroll = ScrollView(size_hint=(1, 0.5))
+        scroll.add_widget(self.quote_label)
+        layout.add_widget(scroll)
+        
+        # Buttons
+        next_btn = Button(text="Next Tip", size_hint=(1, 0.15))
+        next_btn.bind(on_press=self.new_quote)
+        layout.add_widget(next_btn)
+        
+        affiliate_btn = Button(text="Check Recommended Product", size_hint=(1, 0.15))
+        affiliate_btn.bind(on_press=self.open_affiliate)
+        layout.add_widget(affiliate_btn)
+        
+        # Ad Placeholder / WebView
+        # Replace 'https://your-ad-page.com' with your hosted AdMob HTML page
+        self.ad_webview = WebView(url="https://your-ad-page.com", size_hint=(1, 0.2))
+        layout.add_widget(self.ad_webview)
+        
+        return layout
+
+    def new_quote(self, instance):
+        self.quote_label.text = random.choice(quotes)
+
+    def open_affiliate(self, instance):
+        category = random.choice(list(affiliate_categories.keys()))
+        link = random.choice(affiliate_categories[category])
+        webbrowser.open(link)
+
+if __name__ == "__main__":
+    DailyTipApp().run()
+
